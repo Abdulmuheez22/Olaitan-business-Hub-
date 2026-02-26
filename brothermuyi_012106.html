@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Olad+an Business Services — Printing & Design, Ilorin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue-dark:  #1e3a8a;
+  --blue-mid:   #2563eb;
+  --blue-light: #3b82f6;
+  --blue-pale:  #dbeafe;
+  --blue-ghost: #eff6ff;
+  --white:      #ffffff;
+  --ink:        #0f1e40;
+  --body:       #374151;
+  --muted:      #6b7280;
+  --border:     #e5e7eb;
+  --nav-h:      72px;
+  --r:          14px;
+  --max:        1180px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--body);background:var(--white);overflow-x:hidden}
+a{text-decoration:none}
+ul{list-style:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--blue-ghost)}
+::-webkit-scrollbar-thumb{background:var(--blue-light);border-radius:10px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 5%}
+.tag{
+  display:inline-block;font-size:.72rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue-mid);background:var(--blue-ghost);
+  border:1px solid var(--blue-pale);
+  padding:.35rem .9rem;border-radius:50px;margin-bottom:1rem;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;
+  color:var(--ink);line-height:1.1;
+}
+.sec-title em{color:var(--blue-mid);font-style:normal}
+.sec-sub{color:var(--muted);font-size:1rem;margin-top:.6rem;line-height:1.7}
+
+.rv{opacity:0;transform:translateY(38px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;height:var(--nav-h);
+  z-index:900;transition:background .35s,box-shadow .35s;
+}
+nav.solid{
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-w{
+  height:100%;display:flex;align-items:center;
+  justify-content:space-between;
+  max-width:var(--max);margin:0 auto;padding:0 5%;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-weight:700;color:var(--white);
+  transition:color .35s;letter-spacing:.02em;
+}
+.logo b{color:var(--blue-pale)}
+nav.solid .logo{color:var(--ink)}
+nav.solid .logo b{color:var(--blue-light)}
+
+.nav-links{display:flex;gap:2.2rem;align-items:center}
+.nav-links a{
+  font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:2px;background:var(--blue-light);border-radius:2px;
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+nav.solid .nav-links a{color:var(--muted)}
+nav.solid .nav-links a:hover{color:var(--blue-dark)}
+
+.nav-btn{
+  padding:.6rem 1.5rem;background:var(--white);color:var(--blue-dark) !important;
+  border-radius:50px;font-weight:700 !important;
+  box-shadow:0 2px 12px rgba(30,58,138,.25);
+  transition:transform .25s,box-shadow .25s !important;
+}
+.nav-btn::after{display:none !important}
+.nav-btn:hover{transform:translateY(-2px) !important;box-shadow:0 6px 22px rgba(30,58,138,.35) !important}
+nav.solid .nav-btn{background:var(--blue-dark);color:var(--white) !important;}
+
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hbg span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:.35s}
+nav.solid .hbg span{background:var(--ink)}
+.hbg.o span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.o span:nth-child(2){opacity:0}
+.hbg.o span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.drawer{
+  position:fixed;inset:0;top:var(--nav-h);
+  background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  z-index:899;
+  transform:translateX(110%);transition:transform .4s cubic-bezier(.77,0,.18,1);
+}
+.drawer.o{transform:none}
+.drawer a{
+  font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;
+  color:var(--ink);transition:color .3s;
+}
+.drawer a:hover{color:var(--blue-mid)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(150deg,var(--blue-dark) 0%,var(--blue-mid) 60%,#1d4ed8 100%);
+  display:flex;align-items:center;
+  padding:calc(var(--nav-h) + 4rem) 5% 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-circles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hc{position:absolute;border-radius:50%}
+.hc1{width:900px;height:900px;border:1px solid rgba(255,255,255,.1);top:-300px;right:-300px}
+.hc2{width:600px;height:600px;border:1px solid rgba(255,255,255,.08);top:-100px;right:-100px}
+.hc3{width:400px;height:400px;background:rgba(255,255,255,.04);bottom:-100px;left:-100px}
+.hc4{width:180px;height:180px;background:rgba(255,255,255,.07);bottom:100px;left:220px;animation:pulse 4s ease-in-out infinite}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1px);
+  background-size:38px 38px;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+.hero-inner{position:relative;z-index:2;max-width:680px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  color:rgba(255,255,255,.88);font-size:.78rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.45rem 1.1rem;border-radius:50px;margin-bottom:2rem;
+  animation:fadeUp .8s ease both;
+}
+.hero-badge i{width:7px;height:7px;background:#93c5fd;border-radius:50%;display:inline-block}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6.5vw,5.8rem);
+  font-weight:700;color:var(--white);line-height:1.04;
+  margin-bottom:1.5rem;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero h1 u{text-decoration:none;border-bottom:3px solid rgba(255,255,255,.35)}
+
+.hero p{
+  font-size:1.1rem;color:rgba(255,255,255,.72);
+  line-height:1.8;max-width:500px;margin-bottom:2.5rem;
+  animation:fadeUp .8s .22s ease both;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s .34s ease both;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.9rem 2rem;border-radius:50px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.9rem;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;border:none;transition:all .3s;
+}
+.btn-w{background:var(--white);color:var(--blue-dark)}
+.btn-w:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--white);border:1.5px solid rgba(255,255,255,.32)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+
+.hero-float{
+  position:absolute;right:6%;bottom:12%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);border-radius:20px;padding:1.6rem 2rem;
+  animation:fadeUp .8s .5s ease both;max-width:260px;
+}
+.hf-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.hf-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hf-val{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--white);line-height:1}
+.hf-sub{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem}
+
+/* STATS */
+.stats-bar{
+  background:var(--white);
+  box-shadow:0 8px 40px rgba(30,58,138,.12);
+  border-radius:20px;
+  margin:-3rem auto 0;max-width:var(--max);
+  padding:2.2rem 5%;position:relative;z-index:10;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.stat-item{text-align:center;padding:1rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--blue-dark);line-height:1}
+.stat-lbl{font-size:.8rem;color:var(--muted);margin-top:.3rem;font-weight:500}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:var(--blue-dark);padding:.75rem 0;white-space:nowrap;}
+.ticker{display:inline-block;animation:ticker 28s linear infinite}
+.ticker span{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);padding:0 2rem;}
+.ticker span::before{content:'● ';color:var(--blue-light)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES */
+.services{padding:7rem 0;background:var(--blue-ghost);position:relative;}
+.services::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to bottom,transparent,var(--white));}
+.services-hd{text-align:center;margin-bottom:4rem}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;}
+.svc-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:2rem 1.75rem;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;cursor:default;
+}
+.svc-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue-dark),var(--blue-light));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(30,58,138,.11);border-color:var(--blue-pale)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{font-size:.68rem;font-weight:700;letter-spacing:.15em;color:var(--blue-light);margin-bottom:1rem}
+.svc-icon{font-size:2.5rem;margin-bottom:.9rem;display:block}
+.svc-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:.5rem}
+.svc-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
+
+/* ABOUT */
+.about{padding:8rem 0;background:var(--white)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-vis{position:relative}
+.av-main{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-mid) 100%);
+  border-radius:24px;padding:3.5rem 3rem;min-height:420px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.av-main::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:280px;height:280px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+}
+.av-main::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.av-icon{font-size:5rem;margin-bottom:1rem;position:relative;z-index:1}
+.av-main h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--white);font-weight:700;position:relative;z-index:1;}
+.av-main p{font-size:.9rem;color:rgba(255,255,255,.62);line-height:1.7;position:relative;z-index:1;}
+.av-pill{
+  position:absolute;background:var(--white);border-radius:50px;padding:.65rem 1.2rem;
+  display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 8px 24px rgba(30,58,138,.18);
+  font-size:.82rem;font-weight:600;color:var(--ink);
+  animation:float 4s ease-in-out infinite;
+}
+.av-pill span{font-size:1.1rem}
+.av-pill.p1{top:-1.2rem;right:1.5rem;animation-delay:0s}
+.av-pill.p2{bottom:1.5rem;left:-1.5rem;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.about-text .tag{margin-bottom:.5rem}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem}
+.about-text h2 em{color:var(--blue-mid);font-style:normal}
+.about-text p{color:var(--muted);line-height:1.85;font-size:.97rem;margin-bottom:1rem}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem}
+.feat{
+  display:flex;align-items:center;gap:.75rem;
+  background:var(--blue-ghost);border:1px solid var(--blue-pale);
+  border-radius:10px;padding:.9rem 1rem;
+  font-size:.85rem;font-weight:600;color:var(--blue-dark);
+  transition:background .25s,border-color .25s;
+}
+.feat:hover{background:var(--blue-pale);border-color:var(--blue-light)}
+.feat .fc{
+  width:24px;height:24px;min-width:24px;
+  background:var(--blue-dark);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-size:.65rem;font-weight:700;
+}
+
+/* PROCESS */
+.process{
+  padding:5rem 0;
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-mid) 100%);
+  position:relative;overflow:hidden;
+}
+.process::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1.5px,transparent 1.5px);
+  background-size:32px 32px;
+}
+.process .sec-title{color:var(--white)}
+.process .sec-sub{color:rgba(255,255,255,.6)}
+.process-hd{text-align:center;margin-bottom:3.5rem;position:relative;z-index:1}
+.proc-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+  position:relative;z-index:1;
+}
+.proc-grid::before{
+  content:'';position:absolute;top:2.8rem;left:12%;right:12%;height:1px;
+  background:rgba(255,255,255,.18);z-index:0;
+}
+.proc-item{text-align:center;position:relative;z-index:1}
+.proc-num{
+  width:56px;height:56px;
+  background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--white);
+  margin:0 auto 1.2rem;transition:background .3s;
+}
+.proc-item:hover .proc-num{background:rgba(255,255,255,.22)}
+.proc-item h4{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:.4rem}
+.proc-item p{font-size:.82rem;color:rgba(255,255,255,.58);line-height:1.6}
+
+/* CONTACT */
+.contact{padding:7rem 0;background:var(--blue-ghost)}
+.contact-hd{text-align:center;margin-bottom:4rem}
+.contact-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;}
+
+.cinfo h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.2}
+.cinfo h2 em{color:var(--blue-mid);font-style:normal}
+.cinfo > p{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:.95rem}
+.cinfo-cards{display:flex;flex-direction:column;gap:1rem}
+.ci-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .3s,box-shadow .3s;
+}
+.ci-card:hover{border-color:var(--blue-pale);box-shadow:0 6px 20px rgba(30,58,138,.07)}
+.ci-ico{
+  width:44px;height:44px;min-width:44px;
+  background:var(--blue-ghost);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.ci-card h4{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.ci-card p{font-size:.92rem;color:var(--ink);font-weight:500;line-height:1.5}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  margin-top:1.5rem;padding:.85rem 1.8rem;
+  background:#25D366;color:var(--white);
+  border-radius:50px;font-weight:700;font-size:.9rem;
+  box-shadow:0 8px 24px rgba(37,211,102,.32);transition:all .3s;
+}
+.wa-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(37,211,102,.42)}
+
+.cform{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:2.5rem;
+  box-shadow:0 8px 40px rgba(30,58,138,.07);
+}
+.cform h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--ink);margin-bottom:2rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:.85rem 1rem;
+  background:var(--blue-ghost);border:1.5px solid var(--blue-pale);
+  border-radius:10px;color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;
+  transition:border-color .25s,background .25s,box-shadow .25s;outline:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  border-color:var(--blue-mid);background:var(--white);
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
+}
+.fg select option{background:var(--white);color:var(--ink)}
+.fg textarea{resize:vertical;min-height:120px}
+.fg input::placeholder,.fg textarea::placeholder{color:#9ca3af}
+.sub-btn{
+  width:100%;padding:1.05rem;
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-mid) 100%);
+  color:var(--white);border:none;border-radius:50px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:all .3s;letter-spacing:.03em;
+}
+.sub-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(30,58,138,.32)}
+.form-ok{display:none;text-align:center;padding:2rem;}
+.form-ok .ok-icon{font-size:3.5rem;display:block;margin-bottom:.8rem}
+.form-ok p{color:var(--blue-dark);font-weight:600;font-size:1.05rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--white);padding:5rem 0 2rem;}
+.ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.ft-brand .logo{font-size:1.4rem;color:var(--white);display:block;margin-bottom:1rem}
+.ft-brand p{font-size:.87rem;color:rgba(255,255,255,.4);line-height:1.75;max-width:280px}
+.ft-col h4{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);margin-bottom:1.3rem;}
+.ft-col a,.ft-col p{display:block;color:rgba(255,255,255,.4);font-size:.87rem;margin-bottom:.65rem;transition:color .25s;}
+.ft-col a:hover{color:var(--white)}
+.ft-divider{height:1px;background:rgba(255,255,255,.07);margin-bottom:2rem}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:rgba(255,255,255,.28);}
+.ft-bottom a{color:var(--blue-light)}
+footer span{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* BACK TO TOP */
+#top-btn{
+  position:fixed;bottom:2rem;right:2rem;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--blue-dark);color:var(--white);
+  border:none;cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(30,58,138,.4);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .3s,transform .3s;
+  z-index:800;
+}
+#top-btn.vis{opacity:1;transform:none}
+#top-btn:hover{background:var(--blue-mid);transform:translateY(-2px)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-float{display:none}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr;gap:3rem}
+  .proc-grid{grid-template-columns:repeat(2,1fr)}
+  .proc-grid::before{display:none}
+  .contact-inner{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .stats-bar{grid-template-columns:1fr 1fr;border-radius:14px;margin:0 5%}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:nth-child(3),.stat-item:nth-child(4){border-bottom:none}
+  .stat-item:nth-child(odd){border-right:1px solid var(--border)}
+  .proc-grid{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr}
+  .ft-bottom{flex-direction:column;text-align:center}
+  .av-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-w">
+    <div class="logo">Olaitan business hub</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-btn">Contact Us</a></li>
+    </ul>
+    <button class="hbg" id="hbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <a href="#home"     onclick="closeD()">Home</a>
+  <a href="#services" onclick="closeD()">Services</a>
+  <a href="#about"    onclick="closeD()">About</a>
+  <a href="#contact"  onclick="closeD()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-circles">
+    <div class="hc hc1"></div><div class="hc hc2"></div>
+    <div class="hc hc3"></div><div class="hc hc4"></div>
+  </div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><i></i> Ilorin, Kwara State</div>
+    <h1>Print. Design.<br><u>Delivered.</u></h1>
+    <p>Professional business printing, graphic design &amp; documentation services — everything your business needs, all under one roof.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn btn-w">Explore Services &darr;</a>
+      <a href="#contact"  class="btn btn-ghost">Need a Service?</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="hf-row"><div class="dot"></div><div class="hf-label">Currently Open</div></div>
+    <div class="hf-val">10+</div>
+    <div class="hf-sub">Services available today<br>Mon–Sat &nbsp;8AM – 6PM</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="wrap">
+  <div class="stats-bar rv">
+    <div class="stat-item rv d1"><div class="stat-num">10+</div><div class="stat-lbl">Services Offered</div></div>
+    <div class="stat-item rv d2"><div class="stat-num">500+</div><div class="stat-lbl">Clients Served</div></div>
+    <div class="stat-item rv d3"><div class="stat-num">6</div><div class="stat-lbl">Days a Week</div></div>
+    <div class="stat-item rv d4"><div class="stat-num">5&#9733;</div><div class="stat-lbl">Quality Rating</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span>Photocopy</span><span>Typing Services</span><span>Card Printing</span>
+    <span>Lamination</span><span>Scanning</span><span>ID Cards</span>
+    <span>Photo Frames</span><span>Passport Photos</span><span>Custom Notebooks</span>
+    <span>Graphic Design</span>
+    <span>Photocopy</span><span>Typing Services</span><span>Card Printing</span>
+    <span>Lamination</span><span>Scanning</span><span>ID Cards</span>
+    <span>Photo Frames</span><span>Passport Photos</span><span>Custom Notebooks</span>
+    <span>Graphic Design</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="services-hd rv">
+      <div class="tag">What We Offer</div>
+      <h2 class="sec-title">Our <em>Services</em></h2>
+      <p class="sec-sub">Quality business services — professionally delivered, every time</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv d1">
+        <div class="svc-num">01</div><span class="svc-icon">📄</span>
+        <h3>Photocopy</h3><p>High-volume, high-clarity photocopying for any document.</p>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-num">02</div><span class="svc-icon">⌨️</span>
+        <h3>Typing Services</h3><p>Professional document typing, formatting and proofreading.</p>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-num">03</div><span class="svc-icon">🎴</span>
+        <h3>Card Printing</h3><p>Business cards and mini cards printed with a premium finish.</p>
+      </div>
+      <div class="svc-card rv d4">
+        <div class="svc-num">04</div><span class="svc-icon">🛡️</span>
+        <h3>Lamination</h3><p>Protect and preserve your documents with quality lamination.</p>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-num">05</div><span class="svc-icon">🖨️</span>
+        <h3>Scanning</h3><p>High-resolution digital scanning for documents, photos and IDs.</p>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-num">06</div><span class="svc-icon">🪪</span>
+        <h3>Plastic ID Cards</h3><p>Custom-designed ID cards for schools, offices and events.</p>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-num">07</div><span class="svc-icon">🖼️</span>
+        <h3>Photo Frames</h3><p>Beautiful professional photo framing for every occasion.</p>
+      </div>
+      <div class="svc-card rv d4">
+        <div class="svc-num">08</div><span class="svc-icon">📸</span>
+        <h3>Passport Photos</h3><p>Standard passport and visa photograph printing, any format.</p>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-num">09</div><span class="svc-icon">📓</span>
+        <h3>Custom Notebooks</h3><p>Personalized notebooks for branding, schools or gifting.</p>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-num">10</div><span class="svc-icon">🎨</span>
+        <h3>Graphic Design</h3><p>Logos, flyers, banners and complete brand identity design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="about-inner">
+      <div class="about-vis rv">
+        <div class="av-main">
+          <div>
+            <div class="av-icon">🏢</div>
+            <h3>Alhaji Haruna Kannike Complex,<br>IPata, Ilorin.</h3>
+          </div>
+          <p>Serving businesses, students and organisations across Kwara State with dedication and precision.</p>
+        </div>
+        <div class="av-pill p1"><span></span> Fast Turnaround</div>
+        <div class="av-pill p2"><span></span> Premium Quality</div>
+      </div>
+      <div class="about-text rv d2">
+        <div class="tag">About Us</div>
+        <h2>Your <em>Trusted</em> Business<br>Services Partner</h2>
+        <p>At Olaitan Business Services, we believe every printout, card and design is a reflection of your brand. That's why every job is held to the highest standard — no cutting corners.</p>
+        <p>We are proud to be the preferred print and design partner for hundreds of clients in Ilorin, from students and small businesses to large organisations.</p>
+        <div class="feat-grid">
+          <div class="feat"><div class="fc">&#10003;</div> Experienced Team</div>
+          <div class="feat"><div class="fc">&#10003;</div> Modern Equipment</div>
+          <div class="feat"><div class="fc">&#10003;</div> Fast Turnaround</div>
+          <div class="feat"><div class="fc">&#10003;</div> Competitive Pricing</div>
+          <div class="feat"><div class="fc">&#10003;</div> Quality Guaranteed</div>
+          <div class="feat"><div class="fc">&#10003;</div> Customer-First Focus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="process-hd rv">
+      <div class="tag" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#93c5fd">How It Works</div>
+      <h2 class="sec-title">Simple. Fast. <em style="color:#93c5fd">Done.</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-item rv d1">
+        <div class="proc-num">01</div>
+        <h4>Tell Us What You Need</h4>
+        <p>Walk in, call or WhatsApp with your request and details.</p>
+      </div>
+      <div class="proc-item rv d2">
+        <div class="proc-num">02</div>
+        <h4>We Prepare Your Job</h4>
+        <p>Our team processes your documents or design brief.</p>
+      </div>
+      <div class="proc-item rv d3">
+        <div class="proc-num">03</div>
+        <h4>Quality Checked</h4>
+        <p>Every output is carefully reviewed before delivery.</p>
+      </div>
+      <div class="proc-item rv d4">
+        <div class="proc-num">04</div>
+        <h4>Collect or Confirm</h4>
+        <p>Pick up your order or receive confirmation — fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-hd rv">
+      <div class="tag">Get In Touch</div>
+      <h2 class="sec-title">Let's Work <em>Together</em></h2>
+      <p class="sec-sub">Visit us, call or send a message — we respond quickly</p>
+    </div>
+    <div class="contact-inner">
+      <div class="cinfo rv">
+        <h2>We're <em>Here</em><br>to Help You</h2>
+        <p>Whether you need a single printout or a full branding package, we're ready. Get in touch today.</p>
+        <div class="cinfo-cards">
+          <div class="ci-card">
+            <div class="ci-ico">📍</div>
+            <div><h4>Location</h4><p> Alhaji Haruna Kannike Complex, IPata<br>Ilorin, Kwara State</p></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-ico">📞</div>
+            <div><h4>Phone</h4><p>+234 814 272 7825</p></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-ico">🕐</div>
+            <div><h4>Working Hours</h4><p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed</p></div>
+          </div>
+        </div>
+        <a href="https://wa.me/2348142727825" target="_blank" class="wa-btn"> Chat on WhatsApp</a>
+      </div>
+
+      <div class="cform rv d2">
+        <h3>Send a Message</h3>
+        <form id="cform" novalidate>
+          <div class="frow">
+            <div class="fg"><label>Your Name</label><input type="text" placeholder="e.g. Amina Yusuf" required/></div>
+            <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+234 8XX XXX XXXX" required/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="fg">
+            <label>Service Needed</label>
+            <select>
+              <option value="" disabled selected>Select a service&#8230;</option>
+              <option>Photocopy</option><option>Typing Services</option>
+              <option>Card Printing</option><option>Lamination</option>
+              <option>Scanning</option><option>Plastic ID Cards</option>
+              <option>Photo Frames</option><option>Passport Photos</option>
+              <option>Custom Notebooks</option><option>Graphic Design</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Describe what you need&#8230;"></textarea></div>
+          <button type="submit" class="sub-btn">Send Message &#8594;</button>
+        </form>
+        <div class="form-ok" id="form-ok">
+          <span class="ok-icon">&#9989;</span>
+          <p>Message sent! We'll be in touch very soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="logo">Olaitan Business hub</div>
+        <p>Your trusted partner for professional printing, design and documentation services in Ilorin.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a><a href="#services">Services</a>
+        <a href="#about">About Us</a><a href="#contact">Contact</a>
+      </div>
+      <div class="ft-col">
+        <h4>Services</h4>
+        <a href="#services">Photocopy &amp; Print</a>
+        <a href="#services">Graphic Design</a>
+        <a href="#services">ID Card Printing</a>
+        <a href="#services">Lamination</a>
+        <a href="#services">Scanning</a>
+      </div>
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <p>&#128205; IPata, Ilorin, Kwara State</p>
+        <p>&#128222; +234 814 272 7825</p>
+        <p>&#8987; Mon&#8211;Sat &nbsp;8:00AM &#8211; 6:00PM</p>
+      </div>
+    </div>
+    <div class="ft-divider"></div>
+    <div class="ft-bottom">
+      <span>&copy; 2026 Olaitan Business Services. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Back to top">&#8593;</button>
+
+<script>
+const nav = document.getElementById('nav');
+const topBtn = document.getElementById('top-btn');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 40);
+  topBtn.classList.toggle('vis', window.scrollY > 400);
+});
+
+const hbg = document.getElementById('hbg');
+const drw = document.getElementById('drawer');
+hbg.addEventListener('click', () => {
+  hbg.classList.toggle('o');
+  drw.classList.toggle('o');
+  document.body.style.overflow = drw.classList.contains('o') ? 'hidden' : '';
+});
+function closeD(){
+  hbg.classList.remove('o'); drw.classList.remove('o');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    const t = document.querySelector(this.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+}, {threshold:0.1});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+document.getElementById('cform').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('form-ok').style.display = 'block';
+});
+
+topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
+
